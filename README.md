@@ -1,164 +1,174 @@
-'''
-# React Node E-commerce
+React Node E-commerce
 
-Este é um projeto completo de e-commerce desenvolvido com React, Node.js, Express e PostgreSQL. O projeto inclui um frontend moderno e responsivo, um backend robusto com autenticação JWT e um banco de dados relacional para gerenciar produtos, categorias e usuários.
+This is a complete e-commerce project built with React, Node.js, Express, and PostgreSQL. The project includes a modern, responsive frontend, a robust backend with JWT authentication, and a relational database to manage products, categories, and users.
 
-## Funcionalidades
+Features
 
-- **Frontend:**
-  - Interface moderna construída com React, Tailwind CSS e Shadcn/UI.
-  - Navegação intuitiva e responsiva.
-  - Visualização de produtos em grade e individualmente.
-  - Carrinho de compras funcional com adição, remoção e atualização de quantidade.
-  - Integração com a API do Stripe para um checkout seguro.
+Frontend:
 
-- **Backend:**
-  - API RESTful construída com Node.js e Express.
-  - Autenticação de usuário com JSON Web Tokens (JWT).
-  - Operações CRUD (Create, Read, Update, Delete) para produtos e categorias.
-  - Conexão com banco de dados PostgreSQL.
-  - Rota para criar sessões de checkout do Stripe.
+Modern interface built with React, Tailwind CSS, and Shadcn/UI.
 
-## Instalação
+Intuitive and responsive navigation.
 
-Siga os passos abaixo para configurar e executar o projeto em seu ambiente local.
+Product grid and individual product view.
 
-### Pré-requisitos
+Functional shopping cart with add, remove, and quantity update features.
 
-- Node.js (v14 ou superior)
-- npm ou pnpm
-- PostgreSQL
+Stripe API integration for secure checkout.
 
-### Backend
+Backend:
 
-1. **Navegue até a pasta do backend:**
-   ```bash
-   cd backend
-   ```
+RESTful API built with Node.js and Express.
 
-2. **Instale as dependências:**
-   ```bash
-   npm install
-   ```
+User authentication with JSON Web Tokens (JWT).
 
-3. **Configure as variáveis de ambiente:**
-   - Crie um arquivo `.env` na raiz da pasta `backend`.
-   - Adicione as seguintes variáveis, substituindo pelos seus próprios valores:
-     ```
-     PORT=3001
-     DB_USER=seu_usuario_postgres
-     DB_HOST=localhost
-     DB_DATABASE=ecommerce
-     DB_PASSWORD=sua_senha_postgres
-     DB_PORT=5432
-     JWT_SECRET=seu_segredo_jwt_super_secreto
-     STRIPE_SECRET_KEY=sua_chave_secreta_stripe
-     CLIENT_URL=http://localhost:3000
-     ```
+CRUD operations (Create, Read, Update, Delete) for products and categories.
 
-4. **Configure o banco de dados:**
-   - Certifique-se de que o PostgreSQL está em execução.
-   - Crie um usuário e um banco de dados com os mesmos nomes definidos no arquivo `.env`.
-   - Execute o script SQL para criar as tabelas:
-     ```bash
-     psql -U seu_usuario_postgres -d ecommerce -f database.sql
-     ```
+PostgreSQL database connection.
 
-5. **Inicie o servidor de desenvolvimento:**
-   ```bash
-   npm run dev
-   ```
-   O servidor backend estará rodando em `http://localhost:3001`.
+Route to create Stripe checkout sessions.
 
-### Frontend
+Installation
 
-1. **Navegue até a pasta do frontend:**
-   ```bash
-   cd frontend
-   ```
+Follow the steps below to set up and run the project in your local environment.
 
-2. **Instale as dependências:**
-   ```bash
-   pnpm install
-   ```
+Prerequisites
 
-3. **Configure as variáveis de ambiente:**
-   - Crie um arquivo `.env.local` na raiz da pasta `frontend`.
-   - Adicione a sua chave publicável do Stripe:
-     ```
-     VITE_STRIPE_PUBLISHABLE_KEY=sua_chave_publicavel_stripe
-     ```
+Node.js (v14 or higher)
 
-4. **Inicie o servidor de desenvolvimento:**
-   ```bash
-   pnpm run dev
-   ```
-   A aplicação frontend estará disponível em `http://localhost:3000` (ou outra porta, se a 3000 estiver ocupada).
+npm or pnpm
 
-## Prints do Funcionamento
+PostgreSQL
 
-**Página Inicial**
+Backend
 
-![Página Inicial](public/images/home-page.png)
+Navigate to the backend folder:
 
-**Página do Produto**
+cd backend
 
-![Página do Produto](public/images/product-page.png)
 
-**Carrinho de Compras**
+Install dependencies:
 
-![Carrinho de Compras](public/images/cart-page.png)
+npm install
 
-**Checkout com Stripe**
 
-![Checkout com Stripe](public/images/checkout-page.png)
+Configure environment variables:
 
-## Exemplos de Requisições da API
+Create a .env file in the root of the backend folder.
 
-### Autenticação
+Add the following variables, replacing them with your own values:
 
-- **Registrar um novo usuário:** `POST /api/auth/register`
-  ```json
-  {
-    "email": "usuario@exemplo.com",
-    "password": "senha123"
-  }
-  ```
+PORT=3001
+DB_USER=your_postgres_user
+DB_HOST=localhost
+DB_DATABASE=ecommerce
+DB_PASSWORD=your_postgres_password
+DB_PORT=5432
+JWT_SECRET=your_super_secret_jwt_key
+STRIPE_SECRET_KEY=your_stripe_secret_key
+CLIENT_URL=http://localhost:3000
 
-- **Login:** `POST /api/auth/login`
-  ```json
-  {
-    "email": "usuario@exemplo.com",
-    "password": "senha123"
-  }
-  ```
 
-### Produtos
+Set up the database:
 
-- **Listar todos os produtos:** `GET /api/products`
-- **Obter um produto:** `GET /api/products/:id`
-- **Criar um produto (requer autenticação):** `POST /api/products`
-  ```json
-  {
-    "name": "Novo Produto",
-    "description": "Descrição do novo produto.",
-    "price": 99.99,
-    "category_id": 1,
-    "image_url": "http://exemplo.com/imagem.png"
-  }
-  ```
+Make sure PostgreSQL is running.
 
-### Categorias
+Create a user and database with the same names defined in the .env file.
 
-- **Listar todas as categorias:** `GET /api/categories`
-- **Criar uma categoria (requer autenticação):** `POST /api/categories`
-  ```json
-  {
-    "name": "Nova Categoria"
-  }
-  ```
+Run the SQL script to create the tables:
 
-## Créditos
+psql -U your_postgres_user -d ecommerce -f database.sql
 
-Desenvolvido por **Rodrigo Marchi Gonella**.
-'''
+
+Start the development server:
+
+npm run dev
+
+
+The backend server will be running at http://localhost:3001.
+
+Frontend
+
+Navigate to the frontend folder:
+
+cd frontend
+
+
+Install dependencies:
+
+pnpm install
+
+
+Configure environment variables:
+
+Create a .env.local file in the root of the frontend folder.
+
+Add your Stripe publishable key:
+
+VITE_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+
+
+Start the development server:
+
+pnpm run dev
+
+
+The frontend application will be available at http://localhost:3000 (or another port if 3000 is occupied).
+
+Screenshots
+
+Home Page
+
+Product Page
+
+Shopping Cart
+
+Stripe Checkout
+
+API Request Examples
+Authentication
+
+Register a new user: POST /api/auth/register
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+
+Login: POST /api/auth/login
+
+{
+  "email": "user@example.com",
+  "password": "password123"
+}
+
+Products
+
+List all products: GET /api/products
+
+Get a product: GET /api/products/:id
+
+Create a product (requires authentication): POST /api/products
+
+{
+  "name": "New Product",
+  "description": "Description of the new product.",
+  "price": 99.99,
+  "category_id": 1,
+  "image_url": "http://example.com/image.png"
+}
+
+Categories
+
+List all categories: GET /api/categories
+
+Create a category (requires authentication): POST /api/categories
+
+{
+  "name": "New Category"
+}
+
+Credits
+
+Developed by Rodrigo Marchi Gonella.
